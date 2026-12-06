@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentSphere | Student Community</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #d66b9d;
+            --pink-dark: #bd5687;
+            --pink-light: #fff0f6;
+            --cream: #fffaf7;
+            --text: #493746;
+            --muted: #927f8b;
+            --border: #f1dce7;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--pink-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-dark);
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #fff0f6, #fff8f1);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: white;
+            border-radius: 13px;
+            padding: 13px 20px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .stat strong {
+            color: var(--pink-dark);
+            font-size: 19px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 14px 0 7px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fffdfd;
+            color: var(--text);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--pink);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 105px;
+        }
+
+        button, .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 17px;
+            background: var(--pink);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        button:hover, .btn:hover {
+            background: var(--pink-dark);
+        }
+
+        .create-btn {
+            margin-top: 15px;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            background: var(--pink-light);
+        }
+
+        .flash.error {
+            background: #fff0f0;
+            color: #a33d3d;
+        }
+
+        .flash.success {
+            background: #edf9ef;
+            color: #367344;
+        }
+
+        .post {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 22px;
+            margin-bottom: 17px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .author {
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .date {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .category {
+            display: inline-block;
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .post-content {
+            margin: 17px 0;
+            line-height: 1.7;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .small-btn {
+            padding: 8px 12px;
+            font-size: 11px;
+        }
+
+        .danger {
+            background: #fff0f0;
+            color: #b44d5b;
+        }
+
+        .danger:hover {
+            background: #f8dddd;
+        }
+
+        .comments {
+            background: #fffafd;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 16px;
+        }
+
+        .comment {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .comment:last-child {
+            border-bottom: none;
+        }
+
+        .comment strong {
+            color: var(--pink-dark);
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .comment-form input {
+            flex: 1;
+        }
+
+        .report-form {
+            display: inline;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .hero {
+                padding: 24px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .comment-form {
+                flex-direction: column;
+            }
+
+            .container {
+                margin-top: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">StudentSphere 🌷</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('study') }}">Study Planner</a>
+        <a href="{{ url_for('career_zone') }}">Career</a>
+        <a href="{{ url_for('productivity.productivity_home') }}">Productivity</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Student Community 💬</h1>
+        <p>
+            A friendly space for students to ask questions, share knowledge,
+            discuss projects, prepare for competitive exams and learn together.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <strong>{{ posts|length }}</strong>
+                Posts
+            </div>
+            <div class="stat">
+                <strong>6</strong>
+                Discussion Categories
+            </div>
+        </div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+        <h2 class="section-title">✍️ Create a Discussion</h2>
+
+        <form method="POST" action="{{ url_for('community.create_post') }}">
+
+            <label>Discussion Category</label>
+
+            <select name="category" required>
+                <option value="Study Discussion">Study Discussion</option>
+                <option value="GATE Preparation">GATE Preparation</option>
+                <option value="Programming">Programming</option>
+                <option value="Projects">Projects</option>
+                <option value="Career & Placements">Career & Placements</option>
+                <option value="General">General</option>
+            </select>
+
+            <label>Your Question / Discussion</label>
+
+            <textarea
+                name="content"
+                maxlength="1500"
+                placeholder="Share a doubt, ask a question or discuss something useful..."
+                required
+            ></textarea>
+
+            <button class="create-btn" type="submit">
+                Publish Discussion →
+            </button>
+
+        </form>
+    </section>
+
+    <h2 class="section-title">🌸 Recent Discussions</h2>
+
+    {% if posts %}
+
+        {% for post in posts %}
+
+            <article class="post">
+
+                <div class="post-header">
+                    <div>
+                        <div class="author">
+                            {{ post['author_name'] }}
+                        </div>
+
+                        <div class="date">
+                            {{ post['created_at'] }}
+                        </div>
+                    </div>
+
+                    <span class="category">
+                        {{ post['category'] }}
+                    </span>
+                </div>
+
+                <div class="post-content">{{ post['content'] }}</div>
+
+                <div class="post-actions">
+
+                    <form method="POST"
+                          action="{{ url_for('community.like_post', post_id=post['id']) }}">
+
+                        <button type="submit" class="small-btn">
+                            ♡ Like · {{ post['like_count'] }}
+                        </button>
+
+                    </form>
+
+                    {% if post['user_id'] == session.get('user_id') %}
+
+                        <form method="POST"
+                              action="{{ url_for('community.delete_post', post_id=post['id']) }}"
+                              onsubmit="return confirm('Delete this discussion?');">
+
+                            <button type="submit" class="small-btn danger">
+                                Delete Post
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <form method="POST"
+                              action="{{ url_for('community.report_post', post_id=post['id']) }}"
+                              class="report-form">
+
+                            <select name="reason" required>
+                                <option value="">Report reason</option>
+                                <option value="Inappropriate content">Inappropriate content</option>
+                                <option value="Spam">Spam</option>
+                                <option value="Harassment">Harassment</option>
+                                <option value="Personal information">Personal information</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <button type="submit" class="small-btn danger">
+                                Report
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="comments">
+
+                    <strong>💬 Comments ({{ post['comment_count'] }})</strong>
+
+                    {% if post['comments'] %}
+
+                        {% for comment in post['comments'] %}
+
+                            <div class="comment">
+                                <strong>{{ comment['author_name'] }}</strong>
+                                <span> · {{ comment['created_at'] }}</span>
+
+                                <p>{{ comment['content'] }}</p>
+
+                                {% if comment['user_id'] == session.get('user_id') %}
+
+                                    <form method="POST"
+                                          action="{{ url_for('community.delete_comment', comment_id=comment['id']) }}">
+
+                                        <button class="small-btn danger" type="submit">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="date" style="margin-top:10px;">
+                            No comments yet. Start the discussion!
+                        </p>
+
+                    {% endif %}
+
+                    <form method="POST"
+                          action="{{ url_for('community.add_comment', post_id=post['id']) }}"
+                          class="comment-form">
+
+                        <input
+                            type="text"
+                            name="content"
+                            maxlength="500"
+                            placeholder="Write a helpful comment..."
+                            required
+                        >
+
+                        <button type="submit">Comment</button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card empty">
+            <h2>No discussions yet 🌷</h2>
+            <p>Be the first student to start a conversation!</p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    StudentSphere © 2026 · Learn Together, Grow Together 🌷
+</footer>
+
+</body>
+</html>

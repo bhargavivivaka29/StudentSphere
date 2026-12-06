@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Student Assistant | StudentSphere</title>
+
+    <style>
+        :root {
+            --pink: #d66b9d;
+            --pink-dark: #bd5687;
+            --pink-light: #fff0f6;
+            --cream: #fffaf7;
+            --text: #493b46;
+            --muted: #958391;
+            --border: #f1e2eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--pink);
+        }
+
+        .brand span {
+            color: #78566a;
+        }
+
+        .back-link {
+            color: var(--pink-dark);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                115deg, #f8dce9, #fff0f5, #fff6e9
+            );
+            padding: 35px;
+            border-radius: 22px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            color: #69465a;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #866a7b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .tagline {
+            display: inline-block;
+            margin-top: 15px;
+            background: white;
+            color: var(--pink-dark);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .assistant-card, .answer-card {
+            background: white;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            margin-bottom: 22px;
+        }
+
+        .assistant-card h2, .answer-card h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+            color: #594452;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .mode-option {
+            display: block;
+            cursor: pointer;
+        }
+
+        .mode-option input {
+            display: none;
+        }
+
+        .mode-box {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px 10px;
+            text-align: center;
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .mode-box:hover {
+            border-color: var(--pink);
+            background: var(--pink-light);
+        }
+
+        .mode-option input:checked + .mode-box {
+            background: var(--pink-light);
+            border: 2px solid var(--pink);
+        }
+
+        .mode-icon {
+            font-size: 25px;
+            margin-bottom: 9px;
+        }
+
+        .mode-box h3 {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        select, textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px;
+            outline: none;
+            font-size: 14px;
+            color: var(--text);
+            background: white;
+        }
+
+        select:focus, textarea:focus {
+            border-color: var(--pink);
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .submit-btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover {
+            background: var(--pink-dark);
+        }
+
+        .answer-card {
+            border-color: #e8c6d7;
+        }
+
+        .answer-card h2 {
+            color: var(--pink-dark);
+        }
+
+        .answer-content {
+            font-size: 14px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .error {
+            background: #ffe9ed;
+            color: #bd4058;
+        }
+
+        .success {
+            background: #e7f6eb;
+            color: #347b4b;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #a997a2;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .mode-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .assistant-card {
+                padding: 20px;
+            }
+
+            .navbar {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">✿ Student<span>Sphere</span></div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>AI Student Assistant 🤖</h1>
+
+        <p>
+            Hello, {{ user_name }}! Welcome to your AI-powered
+            learning space. Ask doubts, understand code, create
+            study plans and organize your learning.
+        </p>
+
+        <span class="tagline">
+            🌍 Learning Without Language Barriers
+        </span>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="assistant-card">
+
+        <h2>What would you like help with?</h2>
+
+        <form method="POST">
+
+            <div class="mode-grid">
+
+                {% set mode_icons = {
+                    "doubt": "💡",
+                    "study_plan": "📅",
+                    "code": "💻",
+                    "career": "🚀",
+                    "summary": "📝",
+                    "translate": "🌐"
+                } %}
+
+                {% for key, mode in modes.items() %}
+                    <label class="mode-option">
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="{{ key }}"
+                            {% if selected_mode == key %}checked{% endif %}
+                        >
+
+                        <div class="mode-box">
+                            <div class="mode-icon">
+                                {{ mode_icons[key] }}
+                            </div>
+
+                            <h3>{{ mode.name }}</h3>
+                        </div>
+                    </label>
+                {% endfor %}
+
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="language">
+                    🌍 Choose Your Response Language
+                </label>
+
+                <select name="language" id="language" required>
+                    {% for language in languages %}
+                        <option
+                            value="{{ language }}"
+                            {% if selected_language == language %}selected{% endif %}
+                        >
+                            {{ language }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="prompt">
+                    Enter your question or content
+                </label>
+
+                <textarea
+                    id="prompt"
+                    name="prompt"
+                    maxlength="8000"
+                    placeholder="Type your question, code, notes or text to translate..."
+                    required
+                >{{ user_prompt }}</textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                ✨ Generate Response
+            </button>
+
+            <p class="note">
+                AI responses may occasionally contain mistakes.
+                Verify important academic information with trusted sources.
+                Avoid entering passwords or private personal information.
+            </p>
+
+        </form>
+
+    </section>
+
+    {% if answer %}
+        <section class="answer-card">
+            <h2>✨ Your AI Response</h2>
+
+            <div class="answer-content">{{ answer }}</div>
+        </section>
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 StudentSphere · Learn. Grow. Achieve. 🌷
+</footer>
+
+</body>
+</html>
+    

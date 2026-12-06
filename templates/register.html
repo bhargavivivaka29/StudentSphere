@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | StudentSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff5f9, #fce4ee);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            color: #493443;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #c66d9220;
+        }
+
+        .left {
+            background: linear-gradient(145deg, #e77eaa, #c95085);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 55px;
+        }
+
+        .left h1 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            font-size: 15px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .benefits {
+            margin-top: 35px;
+        }
+
+        .benefits div {
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .right {
+            padding: 50px 55px;
+        }
+
+        .right h2 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #968592;
+            margin-bottom: 28px;
+        }
+
+        .flash {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .flash.error {
+            background: #fff0f0;
+            color: #b52e45;
+        }
+
+        .flash.success {
+            background: #effaf1;
+            color: #287b46;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #eadce4;
+            border-radius: 9px;
+            outline: none;
+            background: #fffafd;
+            font-size: 14px;
+            color: #493443;
+        }
+
+        input:focus, select:focus {
+            border-color: #dc72a1;
+            box-shadow: 0 0 0 3px #dc72a118;
+        }
+
+        .password-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #d85b91;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #bd4179;
+            transform: translateY(-2px);
+        }
+
+        .bottom {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 22px;
+            color: #887987;
+        }
+
+        .bottom a {
+            color: #d85b91;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #d85b91;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                padding: 35px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .left h1 {
+                font-size: 30px;
+            }
+
+            .benefits {
+                display: none;
+            }
+
+            .right {
+                padding: 35px 25px;
+            }
+        }
+
+        @media(max-width: 430px) {
+            .password-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <section class="left">
+
+            <div class="brand">StudentSphere ✿</div>
+
+            <h1>Your journey to a brighter future starts here.</h1>
+
+            <p>
+                Create your student account and explore a world
+                of learning, opportunities, preparation and growth.
+            </p>
+
+            <div class="benefits">
+                <div>✦ Personalized student dashboard</div>
+                <div>✦ Learning resources and exam preparation</div>
+                <div>✦ Career and internship opportunities</div>
+                <div>✦ Multiple language support</div>
+            </div>
+
+        </section>
+
+        <section class="right">
+
+            <a href="/" class="back">← Back to Home</a>
+
+            <h2>Create your account</h2>
+
+            <p class="subtitle">
+                Join StudentSphere and start your journey.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="/register">
+
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        maxlength="254"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="education">Education Level</label>
+
+                    <select id="education" name="education">
+                        <option value="">Select your education</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="B.Tech">B.Tech / B.E.</option>
+                        <option value="Degree">Degree</option>
+                        <option value="Postgraduate">Postgraduate</option>
+                        <option value="PhD">PhD / Research</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">Preferred Language</label>
+
+                    <select id="language" name="language">
+                        <option value="English">English</option>
+                        <option value="Telugu">తెలుగు</option>
+                        <option value="Hindi">हिन्दी</option>
+                        <option value="Tamil">தமிழ்</option>
+                        <option value="Kannada">ಕನ್ನಡ</option>
+                        <option value="Malayalam">മലയാളം</option>
+                        <option value="Bengali">বাংলা</option>
+                        <option value="Marathi">मराठी</option>
+                    </select>
+                </div>
+
+                <div class="password-row">
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password *</label>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Repeat password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create My Account →
+                </button>
+
+            </form>
+
+            <div class="bottom">
+                Already have an account?
+                <a href="/login">Login here</a>
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

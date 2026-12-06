@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity | StudentSphere</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7fa;
+            color: #493746;
+        }
+        header {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #eadde4;
+        }
+        header h2 { color: #c45b8b; margin: 0; }
+        a { color: #bd5687; text-decoration: none; }
+        main { max-width: 1100px; margin: 30px auto; padding: 0 18px; }
+        .welcome { margin-bottom: 25px; }
+        .welcome h1 { margin-bottom: 5px; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 15px;
+        }
+        .card, .section {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 3px 15px #eee0e8;
+            margin-bottom: 20px;
+        }
+        .stats .card h2 { color: #c45b8b; }
+        .section h2 { color: #bd5687; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ead5e0;
+            border-radius: 9px;
+            margin: 7px 0 12px;
+            font: inherit;
+        }
+        button {
+            background: #c45b8b;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        button:hover { background: #a94475; }
+        .item {
+            padding: 14px 0;
+            border-bottom: 1px solid #f1e5eb;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .item form { display: inline; }
+        .item form button { margin: 3px; }
+        .done { text-decoration: line-through; color: #999; }
+        .message { padding: 12px; background: #fce5ef; border-radius: 8px; margin-bottom: 15px; }
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+            gap: 18px;
+        }
+        .timer { font-size: 42px; font-weight: bold; color: #c45b8b; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>StudentSphere</h2>
+    <a href="{{ url_for('dashboard') }}">← Dashboard</a>
+</header>
+
+<main>
+    <div class="welcome">
+        <h1>Productivity Space 🌷</h1>
+        <p>Welcome, {{ user_name }}! Plan your day and make progress.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="stats">
+        <div class="card">
+            <p>Total Tasks</p>
+            <h2>{{ total_tasks }}</h2>
+        </div>
+        <div class="card">
+            <p>Completed Tasks</p>
+            <h2>{{ completed_tasks }}</h2>
+        </div>
+        <div class="card">
+            <p>Pending Tasks</p>
+            <h2>{{ pending_tasks }}</h2>
+        </div>
+        <div class="card">
+            <p>Today's Focus</p>
+            <h2>{{ focus_minutes }} min</h2>
+        </div>
+    </div>
+
+    <div class="forms-grid">
+        <section class="section">
+            <h2>➕ Add Daily Task</h2>
+            <form method="POST" action="{{ url_for('productivity.add_productivity_task') }}">
+                <input name="title" placeholder="What do you need to do?" required maxlength="200">
+                <select name="category">
+                    <option>Study</option>
+                    <option>College</option>
+                    <option>Placement</option>
+                    <option>Personal</option>
+                    <option>Other</option>
+                </select>
+                <select name="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+                <label>Task Date</label>
+                <input type="date" name="task_date">
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section class="section">
+            <h2>📝 Quick Notes</h2>
+            <form method="POST" action="{{ url_for('productivity.add_productivity_note') }}">
+                <input name="title" placeholder="Note title" required>
+                <textarea name="content" placeholder="Write your notes..." rows="4"></textarea>
+                <label>Reminder Date</label>
+                <input type="date" name="reminder_date">
+                <button type="submit">Save Note</button>
+            </form>
+        </section>
+
+        <section class="section">
+            <h2>🌱 Build a Habit</h2>
+            <form method="POST" action="{{ url_for('productivity.add_productivity_habit') }}">
+                <input name="habit_name" placeholder="Habit name" required>
+                <input name="description" placeholder="Description">
+                <button type="submit">Add Habit</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="section">
+        <h2>📚 My Daily Tasks</h2>
+        {% for task in tasks %}
+            <div class="item">
+                <div>
+                    <strong class="{{ 'done' if task.completed else '' }}">{{ task.title }}</strong>
+                    <br>
+                    <small>{{ task.category }} · {{ task.priority }} · {{ task.task_date or 'No date' }}</small>
+                </div>
+                <div>
+                    <form method="POST" action="{{ url_for('productivity.toggle_productivity_task', task_id=task.id) }}">
+                        <button type="submit">{{ 'Undo' if task.completed else 'Complete' }}</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('productivity.delete_productivity_task', task_id=task.id) }}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <p>No tasks yet. Add your first task above!</p>
+        {% endfor %}
+    </section>
+
+    <section class="section">
+        <h2>📝 My Notes</h2>
+        {% for note in notes %}
+            <div class="item">
+                <div>
+                    <strong>{{ note.title }}</strong>
+                    <p>{{ note.content }}</p>
+                    <small>Reminder: {{ note.reminder_date or 'Not set' }}</small>
+                </div>
+                <form method="POST" action="{{ url_for('productivity.delete_productivity_note', note_id=note.id) }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        {% else %}
+            <p>No notes saved yet.</p>
+        {% endfor %}
+    </section>
+
+    <section class="section">
+        <h2>🌱 Habit Tracker</h2>
+        {% for habit in habits %}
+            <div class="item">
+                <div>
+                    <strong>{{ habit.habit_name }}</strong>
+                    <p>{{ habit.description }}</p>
+                    <small>{{ 'Completed today ✓' if habit.done_today else 'Not completed today' }}</small>
+                </div>
+                <div>
+                    <form method="POST" action="{{ url_for('productivity.toggle_productivity_habit', habit_id=habit.id) }}">
+                        <button type="submit">{{ 'Undo' if habit.done_today else 'Mark Done' }}</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('productivity.delete_productivity_habit', habit_id=habit.id) }}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <p>No habits added yet.</p>
+        {% endfor %}
+    </section>
+
+    <section class="section">
+        <h2>⏱️ Pomodoro Focus Timer</h2>
+        <p>Choose a focus duration and start your session.</p>
+        <select id="duration">
+            <option value="25">25 Minutes</option>
+            <option value="50">50 Minutes</option>
+            <option value="15">15 Minutes</option>
+            <option value="10">10 Minutes</option>
+        </select>
+        <div class="timer" id="timer">25:00</div>
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+
+        <form id="saveSession" method="POST" action="{{ url_for('productivity.save_pomodoro_session') }}">
+            <input type="hidden" name="duration_minutes" id="savedDuration" value="25">
+            <button type="submit" id="saveButton" disabled>Save Completed Session</button>
+        </form>
+        <p id="timerMessage"></p>
+    </section>
+</main>
+
+<script>
+    let remaining = 25 * 60;
+    let interval = null;
+    let completed = false;
+
+    const timerDisplay = document.getElementById("timer");
+    const durationSelect = document.getElementById("duration");
+    const saveButton = document.getElementById("saveButton");
+
+    function displayTime() {
+        let minutes = Math.floor(remaining / 60);
+        let seconds = remaining % 60;
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+    }
+
+    durationSelect.addEventListener("change", function() {
+        pauseTimer();
+        remaining = Number(this.value) * 60;
+        completed = false;
+        saveButton.disabled = true;
+        document.getElementById("savedDuration").value = this.value;
+        document.getElementById("timerMessage").textContent = "";
+        displayTime();
+    });
+
+    function startTimer() {
+        if (interval || completed) return;
+
+        interval = setInterval(function() {
+            if (remaining > 0) {
+                remaining--;
+                displayTime();
+            } else {
+                pauseTimer();
+                completed = true;
+                saveButton.disabled = false;
+                document.getElementById("timerMessage").textContent =
+                    "Focus session completed! You can save it now.";
+            }
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        clearInterval(interval);
+        interval = null;
+    }
+
+    function resetTimer() {
+        pauseTimer();
+        remaining = Number(durationSelect.value) * 60;
+        completed = false;
+        saveButton.disabled = true;
+        document.getElementById("timerMessage").textContent = "";
+        displayTime();
+    }
+
+    document.getElementById("saveSession").addEventListener("submit", function(event) {
+        if (!completed) {
+            event.preventDefault();
+            alert("Complete the timer before saving the session.");
+        }
+    });
+
+    displayTime();
+</script>
+
+</body>
+</html>

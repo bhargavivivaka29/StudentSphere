@@ -1,0 +1,1485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Zone | StudentSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #d66b9d;
+            --pink-dark: #bd5687;
+            --pink-light: #fff0f6;
+            --cream: #fffaf7;
+            --white: #ffffff;
+            --text: #382c35;
+            --muted: #91838c;
+            --border: #f0e5eb;
+            --green: #5caa85;
+            --shadow: 0 8px 30px rgba(80, 40, 65, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            padding: 28px 18px;
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 20;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 10px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--pink-light);
+            font-size: 22px;
+        }
+
+        .brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .nav-label {
+            padding: 0 12px;
+            margin: 22px 0 10px;
+            color: #b1a3ac;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
+            margin: 4px 0;
+            border-radius: 12px;
+            color: #786b75;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .nav-icon {
+            width: 23px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: 35px;
+            padding: 17px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #fff0f6, #fff8ed);
+        }
+
+        .sidebar-bottom p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #806a77;
+        }
+
+        .sidebar-bottom strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--pink-dark);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px 38px 55px;
+            max-width: 1700px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .welcome small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-top: 5px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            background: var(--pink-light);
+            border-radius: 50%;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 32px;
+            border-radius: 22px;
+            background: linear-gradient(115deg, #fce7f0, #fff3e9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.75);
+            color: var(--pink-dark);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #806d78;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .hero-art {
+            font-size: 85px;
+            padding: 0 25px;
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .count {
+            color: var(--pink-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            margin-bottom: 17px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 18px 15px 45px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 13px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-box input:focus,
+        .form-control:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(214,107,157,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 13px;
+            font-size: 18px;
+        }
+
+        /* CAREER GRID */
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .career-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 20px;
+            transition: .25s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: #edc4d7;
+        }
+
+        .career-card.selected {
+            border: 1.5px solid var(--pink);
+            background: #fffafd;
+        }
+
+        .career-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .career-emoji {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--pink-light);
+            font-size: 22px;
+        }
+
+        .career-field {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--pink-dark);
+            background: var(--pink-light);
+            padding: 6px 9px;
+            border-radius: 20px;
+        }
+
+        .career-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .career-card > p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.7;
+            min-height: 60px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 15px 0 18px;
+        }
+
+        .skill {
+            padding: 5px 8px;
+            border-radius: 7px;
+            background: #faf5f8;
+            color: #786b75;
+            font-size: 10px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--pink);
+        }
+
+        .btn-primary:hover {
+            background: var(--pink-dark);
+        }
+
+        .btn-light {
+            color: var(--pink-dark);
+            background: var(--pink-light);
+        }
+
+        .btn-light:hover {
+            background: #f9dfeb;
+        }
+
+        .btn-danger {
+            color: #bd5969;
+            background: #fff0f1;
+        }
+
+        .btn-small {
+            padding: 8px 11px;
+            font-size: 11px;
+        }
+
+        .full-btn {
+            width: 100%;
+        }
+
+        /* CAREER DETAILS */
+
+        .details-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .details-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .details-header p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .details-columns {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 28px;
+        }
+
+        .subheading {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .roadmap-list {
+            list-style: none;
+        }
+
+        .roadmap-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5edf1;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .step-number {
+            min-width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            font-weight: 800;
+            font-size: 11px;
+        }
+
+        .resource-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .resource-link:hover {
+            border-color: var(--pink);
+            color: var(--pink-dark);
+        }
+
+        /* GOALS */
+
+        .goal-layout {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 22px;
+        }
+
+        .panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fffdfd;
+            outline: none;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .goal-card {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 13px;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .goal-header h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .goal-date {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #f5edf1;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e58db4, #c65d91);
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        .goal-notes {
+            padding: 10px;
+            background: #fff9fc;
+            border-radius: 9px;
+            color: #857681;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-bottom: 13px;
+        }
+
+        .task-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-top: 1px solid #f5edf1;
+        }
+
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .task-info span {
+            font-size: 11px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .task-info .done {
+            color: #aaa;
+            text-decoration: line-through;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .task-add-form {
+            display: grid;
+            grid-template-columns: 1fr 110px auto;
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .task-add-form input,
+        .task-add-form select {
+            min-width: 0;
+            padding: 9px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            background: #fffafd;
+            border: 1px dashed #e9cedb;
+            border-radius: 13px;
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* FLASH */
+
+        .flash-messages {
+            margin-bottom: 18px;
+        }
+
+        .flash {
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .flash.success {
+            background: #edf9f2;
+            color: #347c58;
+        }
+
+        .flash.error {
+            background: #fff0f1;
+            color: #b34c5a;
+        }
+
+        .mobile-menu {
+            display: none;
+            border: none;
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            border-radius: 9px;
+            padding: 9px 12px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .overlay {
+            display: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1150px) {
+            .career-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: .25s;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(35,20,30,.35);
+                z-index: 15;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 22px 18px 40px;
+            }
+
+            .mobile-menu {
+                display: inline-block;
+            }
+
+            .topbar {
+                justify-content: flex-start;
+            }
+
+            .profile {
+                margin-left: auto;
+            }
+
+            .goal-layout,
+            .details-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 560px) {
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .profile {
+                padding: 6px 9px;
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .details-card,
+            .panel {
+                padding: 17px;
+            }
+
+            .task-add-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .task-add-form input {
+                grid-column: 1 / -1;
+            }
+
+            .goal-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🌷</div>
+            <div>
+                <h2>StudentSphere</h2>
+                <p>YOUR STUDENT SPACE</p>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            <span class="nav-icon">⌂</span> Dashboard
+        </a>
+
+        <a href="{{ url_for('study') }}" class="nav-link">
+            <span class="nav-icon">📚</span> Study Planner
+        </a>
+
+        <a href="{{ url_for('exams') }}" class="nav-link">
+            <span class="nav-icon">🎯</span> Exam Preparation
+        </a>
+
+        <a href="{{ url_for('college') }}" class="nav-link">
+            <span class="nav-icon">🏫</span> College Zone
+        </a>
+
+        <div class="nav-label">GROWTH & OPPORTUNITIES</div>
+
+        <a href="{{ url_for('learning_hub') }}" class="nav-link">
+            <span class="nav-icon">🌱</span> Free Learning Hub
+        </a>
+
+        <a href="{{ url_for('placements') }}" class="nav-link">
+            <span class="nav-icon">💼</span> Placement Preparation
+        </a>
+
+        <a href="{{ url_for('opportunities') }}" class="nav-link">
+            <span class="nav-icon">✨</span> Opportunity Hub
+        </a>
+
+        <a href="{{ url_for('career_zone') }}" class="nav-link active">
+            <span class="nav-icon">🚀</span> Career Zone
+        </a>
+
+        <div class="sidebar-bottom">
+            <strong>Keep growing 🌸</strong>
+            <p>Small steps every day can take you closer to your dreams.</p>
+        </div>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            <span class="nav-icon">↪</span> Logout
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" onclick="openSidebar()">☰</button>
+
+            <div class="welcome">
+                <small>YOUR FUTURE STARTS HERE</small>
+                <h1>Career Zone 🚀</h1>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">👩🏻‍🎓</div>
+                <span>{{ user_name }}</span>
+            </div>
+
+        </header>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <span class="hero-tag">DISCOVER • PLAN • ACHIEVE</span>
+
+                <h2>Build a career that feels right for you.</h2>
+
+                <p>
+                    Explore career paths, understand the skills you need,
+                    discover free learning resources and create your own
+                    career roadmap. Your journey starts with one step.
+                </p>
+            </div>
+
+            <div class="hero-art">🌸</div>
+
+        </section>
+
+
+        <!-- CAREER EXPLORER -->
+
+        <section class="section" id="career-explorer">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Career Paths</h2>
+                    <p>Discover different career opportunities and required skills.</p>
+                </div>
+
+                <span class="count">{{ careers|length }} career paths</span>
+            </div>
+
+
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    id="careerSearch"
+                    placeholder="Search careers, fields or skills..."
+                    oninput="filterCareers()"
+                >
+            </div>
+
+
+            <div class="career-grid" id="careerGrid">
+
+                {% for career in careers %}
+
+                    <article
+                        class="career-card {% if selected_career and selected_career.slug == career.slug %}selected{% endif %}"
+                        data-search="{{ (career.title ~ ' ' ~ career.field ~ ' ' ~ career.description ~ ' ' ~ career.skills|join(' '))|lower }}"
+                    >
+
+                        <div class="career-top">
+                            <div class="career-emoji">
+                                {% if career.slug == 'data-analyst' %}
+                                    📊
+                                {% elif career.slug == 'software-developer' %}
+                                    💻
+                                {% elif career.slug == 'data-scientist' %}
+                                    🤖
+                                {% elif career.slug == 'ui-ux-designer' %}
+                                    🎨
+                                {% elif career.slug == 'cybersecurity-analyst' %}
+                                    🔐
+                                {% elif career.slug == 'cloud-engineer' %}
+                                    ☁️
+                                {% else %}
+                                    🚀
+                                {% endif %}
+                            </div>
+
+                            <span class="career-field">{{ career.field }}</span>
+                        </div>
+
+
+                        <h3>{{ career.title }}</h3>
+
+                        <p>{{ career.description }}</p>
+
+
+                        <div class="skill-list">
+                            {% for skill in career.skills %}
+                                <span class="skill">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+
+
+                        <a
+                            href="{{ url_for('career_zone', career=career.slug) }}#career-details"
+                            class="btn btn-light full-btn"
+                        >
+                            Explore Career →
+                        </a>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="empty-state" id="noCareers" style="display:none; margin-top:15px;">
+                <span>🔎</span>
+                No matching career found. Try another keyword.
+            </div>
+
+        </section>
+
+
+        <!-- SELECTED CAREER DETAILS -->
+
+        {% if selected_career %}
+
+            <section class="section" id="career-details">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>{{ selected_career.title }} Roadmap</h2>
+                        <p>Understand the learning journey and explore useful resources.</p>
+                    </div>
+
+                    <a href="{{ url_for('career_zone') }}" class="btn btn-light">
+                        View All Careers
+                    </a>
+                </div>
+
+
+                <div class="details-card">
+
+                    <div class="details-header">
+                        <div>
+                            <h3>{{ selected_career.title }}</h3>
+                            <p>{{ selected_career.description }}</p>
+                        </div>
+
+                        <span class="career-emoji">🌟</span>
+                    </div>
+
+
+                    <div class="details-columns">
+
+                        <div>
+                            <h4 class="subheading">Your Learning Roadmap</h4>
+
+                            <ol class="roadmap-list">
+
+                                {% for step in selected_career.roadmap %}
+                                    <li>
+                                        <span class="step-number">{{ loop.index }}</span>
+                                        <span>{{ step }}</span>
+                                    </li>
+                                {% endfor %}
+
+                            </ol>
+                        </div>
+
+
+                        <div>
+                            <h4 class="subheading">Recommended Free Resources</h4>
+
+                            <div class="resource-list">
+
+                                {% for resource in selected_career.resources %}
+
+                                    <a
+                                        href="{{ resource.url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="resource-link"
+                                    >
+                                        <span>📘 {{ resource.name }}</span>
+                                        <span>↗</span>
+                                    </a>
+
+                                {% endfor %}
+
+                            </div>
+
+                            <p style="font-size:10px;color:#999;margin-top:13px;line-height:1.6;">
+                                Resource availability and course terms may change.
+                                Check the provider's website before enrolling.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- CAREER GOALS -->
+
+        <section class="section" id="career-goals">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Career Goals</h2>
+                    <p>Turn your career dreams into manageable action steps.</p>
+                </div>
+            </div>
+
+
+            <div class="goal-layout">
+
+
+                <!-- ADD GOAL FORM -->
+
+                <div class="panel">
+
+                    <h3>Create a Career Goal 🌷</h3>
+
+                    <p class="panel-description">
+                        Select a career, choose your target date and start
+                        planning your learning journey.
+                    </p>
+
+
+                    <form action="{{ url_for('add_career_goal') }}" method="POST">
+
+                        <div class="form-group">
+
+                            <label for="career_name">Career you want to pursue</label>
+
+                            <select
+                                class="form-control"
+                                id="career_name"
+                                name="career_name"
+                                required
+                            >
+                                <option value="">Select a career</option>
+
+                                {% for career in careers %}
+                                    <option
+                                        value="{{ career.title }}"
+                                        {% if selected_career and selected_career.title == career.title %}selected{% endif %}
+                                    >
+                                        {{ career.title }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="target_date">Target date</label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="target_date"
+                                name="target_date"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="notes">My goal / notes</label>
+
+                            <textarea
+                                class="form-control"
+                                id="notes"
+                                name="notes"
+                                placeholder="Example: Learn SQL, build projects and prepare for interviews..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="btn btn-primary full-btn">
+                            + Create My Career Goal
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- GOALS LIST -->
+
+                <div class="panel">
+
+                    <h3>My Roadmaps 📌</h3>
+
+                    <p class="panel-description">
+                        Track your progress and update your roadmap tasks.
+                    </p>
+
+
+                    {% if goals %}
+
+                        {% for goal in goals %}
+
+                            {% set progress = goal_progress[goal.id] %}
+
+                            <div class="goal-card">
+
+                                <div class="goal-header">
+
+                                    <div>
+                                        <h4>{{ goal.career_name }}</h4>
+
+                                        <span class="goal-date">
+                                            {% if goal.target_date %}
+                                                Target: {{ goal.target_date }}
+                                            {% else %}
+                                                Target date not set
+                                            {% endif %}
+                                        </span>
+                                    </div>
+
+
+                                    <form
+                                        action="{{ url_for('delete_career_goal', goal_id=goal.id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Delete this career goal and all its tasks?');"
+                                    >
+                                        <button type="submit" class="btn btn-danger btn-small">
+                                            Delete Goal
+                                        </button>
+                                    </form>
+
+                                </div>
+
+
+                                <div class="progress-track">
+                                    <div
+                                        class="progress-fill"
+                                        style="width: {{ progress.percentage }}%;"
+                                    ></div>
+                                </div>
+
+
+                                <div class="progress-info">
+                                    <span>{{ progress.completed }} of {{ progress.total }} tasks completed</span>
+                                    <strong>{{ progress.percentage }}%</strong>
+                                </div>
+
+
+                                {% if goal.notes %}
+                                    <div class="goal-notes">
+                                        {{ goal.notes }}
+                                    </div>
+                                {% endif %}
+
+
+                                <h5 style="font-size:12px;margin:14px 0 4px;">
+                                    My Action Steps
+                                </h5>
+
+
+                                {% if progress.tasks %}
+
+                                    <ul class="task-list">
+
+                                        {% for task in progress.tasks %}
+
+                                            <li class="task-item">
+
+                                                <div class="task-info">
+
+                                                    <form
+                                                        action="{{ url_for('toggle_career_task', task_id=task.id) }}"
+                                                        method="POST"
+                                                    >
+                                                        <button
+                                                            type="submit"
+                                                            class="btn btn-small {% if task.completed %}btn-primary{% else %}btn-light{% endif %}"
+                                                            title="Toggle task completion"
+                                                        >
+                                                            {% if task.completed %}✓{% else %}○{% endif %}
+                                                        </button>
+                                                    </form>
+
+
+                                                    <span class="{% if task.completed %}done{% endif %}">
+                                                        {{ task.title }}
+
+                                                        {% if task.category %}
+                                                            <small style="color:#aaa;"> · {{ task.category }}</small>
+                                                        {% endif %}
+                                                    </span>
+
+                                                </div>
+
+
+                                                <div class="task-actions">
+
+                                                    <form
+                                                        action="{{ url_for('delete_career_task', task_id=task.id) }}"
+                                                        method="POST"
+                                                        onsubmit="return confirm('Delete this task?');"
+                                                    >
+                                                        <button type="submit" class="btn btn-danger btn-small">
+                                                            ✕
+                                                        </button>
+                                                    </form>
+
+                                                </div>
+
+                                            </li>
+
+                                        {% endfor %}
+
+                                    </ul>
+
+                                {% else %}
+
+                                    <div class="empty-state" style="padding:18px;margin-top:12px;">
+                                        <span style="font-size:22px;">📝</span>
+                                        No tasks yet. Add your first action step below.
+                                    </div>
+
+                                {% endif %}
+
+
+                                <!-- ADD TASK -->
+
+                                <form
+                                    action="{{ url_for('add_career_task', goal_id=goal.id) }}"
+                                    method="POST"
+                                    class="task-add-form"
+                                >
+
+                                    <input
+                                        type="text"
+                                        name="title"
+                                        placeholder="Add a new task..."
+                                        maxlength="150"
+                                        required
+                                    >
+
+                                    <select name="category">
+                                        <option value="General">General</option>
+                                        <option value="Learning">Learning</option>
+                                        <option value="Practice">Practice</option>
+                                        <option value="Projects">Projects</option>
+                                        <option value="Interview">Interview</option>
+                                    </select>
+
+                                    <button type="submit" class="btn btn-primary btn-small">
+                                        + Add
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="empty-state">
+                            <span>🌱</span>
+                            <strong>No career goals yet.</strong>
+                            <br>
+                            Create your first career goal using the form.
+                            <br>
+                            Your progress will appear here.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer style="text-align:center;padding:35px 0 5px;color:#a99ba4;font-size:11px;">
+            Made with care for your dreams 🌷 · StudentSphere
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    function filterCareers() {
+
+        const searchInput = document.getElementById("careerSearch");
+        const searchValue = searchInput.value.toLowerCase().trim();
+
+        const cards = document.querySelectorAll(".career-card");
+        const emptyState = document.getElementById("noCareers");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const searchText = card.dataset.search || "";
+            const matches = searchText.includes(searchValue);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+
+    }
+
+
+    function openSidebar() {
+
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("overlay").classList.add("show");
+
+    }
+
+
+    function closeSidebar() {
+
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("overlay").classList.remove("show");
+
+    }
+
+
+    document.querySelectorAll(".sidebar .nav-link").forEach(link => {
+
+        link.addEventListener("click", closeSidebar);
+
+    });
+
+</script>
+
+</body>
+</html>

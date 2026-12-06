@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Learning Hub | StudentSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #e98cae;
+            --pink-dark: #ce6f95;
+            --pink-light: #fff0f5;
+            --cream: #fffaf5;
+            --text: #493c43;
+            --muted: #988891;
+            --white: #ffffff;
+            --border: #f2e4e9;
+            --shadow: 0 12px 35px rgba(180, 115, 143, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 30px 20px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--pink-dark);
+            margin-bottom: 42px;
+        }
+
+        .brand span {
+            color: var(--text);
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #b3a3aa;
+            margin: 25px 0 12px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #82737b;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin: 5px 0;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 38px 5%;
+            max-width: 1500px;
+        }
+
+        .eyebrow {
+            color: var(--pink-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 38px);
+        }
+
+        .hero {
+            margin: 27px 0;
+            padding: 38px;
+            border-radius: 23px;
+            background: linear-gradient(120deg, #fce4ed, #fff1e8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #806d76;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .hero-label {
+            display: inline-block;
+            margin-top: 19px;
+            background: white;
+            color: var(--pink-dark);
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section-heading {
+            margin: 34px 0 17px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .search-box {
+            margin: 25px 0 18px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 18px 16px 45px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 13px;
+            outline: none;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px var(--pink-light);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 17px;
+            top: 14px;
+            font-size: 17px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .category {
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .category:hover,
+        .category.selected {
+            border-color: var(--pink);
+            background: var(--pink-light);
+            transform: translateY(-3px);
+        }
+
+        .category .symbol {
+            font-size: 25px;
+            margin-bottom: 13px;
+        }
+
+        .category h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .category p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 20px 0;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: white;
+            color: #82737b;
+            padding: 9px 15px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--pink);
+            color: white;
+            border-color: var(--pink);
+        }
+
+        .result-count {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .resource {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 23px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: 0.2s;
+        }
+
+        .resource:hover {
+            transform: translateY(-3px);
+            border-color: #e9b5ca;
+        }
+
+        .resource-tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .resource h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .resource p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+            flex: 1;
+        }
+
+        .resource a {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--pink);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .resource a:hover {
+            background: var(--pink-dark);
+        }
+
+        .empty {
+            display: none;
+            text-align: center;
+            color: var(--muted);
+            padding: 35px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            font-size: 13px;
+            grid-column: 1 / -1;
+        }
+
+        .note {
+            margin-top: 30px;
+            padding: 19px 21px;
+            background: #fff2e8;
+            border-radius: 14px;
+            color: #8a6d5d;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 30px 10px 10px;
+        }
+
+        @media(max-width: 1000px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .layout {
+                display: block;
+            }
+
+            .brand {
+                margin-bottom: 12px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .nav-link {
+                display: inline-block;
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 25px 17px;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Student<span>Sphere</span> ✿</div>
+
+        <div class="nav-label">MAIN MENU</div>
+        <a class="nav-link" href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+        <a class="nav-link" href="{{ url_for('study') }}">▤ Study Planner</a>
+        <a class="nav-link" href="{{ url_for('exams') }}">✧ Exam Preparation</a>
+        <a class="nav-link" href="{{ url_for('college') }}">▣ College Zone</a>
+        <a class="nav-link" href="{{ url_for('placements') }}">♧ Placement Preparation</a>
+        <a class="nav-link" href="{{ url_for('career_zone') }}">🚀 Career Zone</a>
+        <a class="nav-link" href="{{ url_for('opportunities') }}">✦ Opportunity Hub</a>
+        <a class="nav-link active" href="{{ url_for('learning_hub') }}">♡ Free Learning Hub</a>
+
+        <div class="nav-label">ACCOUNT</div>
+        <a class="nav-link" href="{{ url_for('logout') }}">↪ Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="eyebrow">LEARN WITHOUT LIMITS</div>
+        <h1>Free Learning Hub</h1>
+
+        <section class="hero">
+            <h2>Your next skill starts here. ✿</h2>
+            <p>
+                Discover free learning platforms, programming courses,
+                exam preparation resources and career skills.
+                Learn at your own pace using trusted educational resources.
+            </p>
+            <span class="hero-label">♡ Learn • Practice • Grow</span>
+        </section>
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+                type="search"
+                id="resourceSearch"
+                placeholder="Search Python, SQL, GATE, Excel, English..."
+                oninput="filterResources()"
+            >
+        </div>
+
+        <section>
+            <div class="section-heading">
+                <h2>Explore Learning Categories</h2>
+                <p>Select a category to find relevant resources.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category" onclick="selectCategory('programming')">
+                    <div class="symbol">💻</div>
+                    <h3>Programming</h3>
+                    <p>Python, Java, C, C++ and web development.</p>
+                </button>
+
+                <button class="category" onclick="selectCategory('analytics')">
+                    <div class="symbol">📊</div>
+                    <h3>Data & Analytics</h3>
+                    <p>Excel, SQL, Power BI and data science.</p>
+                </button>
+
+                <button class="category" onclick="selectCategory('gate')">
+                    <div class="symbol">🎓</div>
+                    <h3>Competitive Exams</h3>
+                    <p>GATE and other exam preparation resources.</p>
+                </button>
+
+                <button class="category" onclick="selectCategory('career')">
+                    <div class="symbol">🌱</div>
+                    <h3>Career Skills</h3>
+                    <p>Communication, aptitude and interview skills.</p>
+                </button>
+
+            </div>
+        </section>
+
+        <section>
+
+            <div class="section-heading">
+                <h2>Free Learning Resources</h2>
+                <p>Explore useful platforms and start learning.</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">All Resources</button>
+                <button class="filter-btn" data-filter="programming" onclick="setFilter('programming', this)">Programming</button>
+                <button class="filter-btn" data-filter="analytics" onclick="setFilter('analytics', this)">Data Analytics</button>
+                <button class="filter-btn" data-filter="gate" onclick="setFilter('gate', this)">GATE</button>
+                <button class="filter-btn" data-filter="maths" onclick="setFilter('maths', this)">Mathematics</button>
+                <button class="filter-btn" data-filter="career" onclick="setFilter('career', this)">Career Skills</button>
+            </div>
+
+            <div class="result-count" id="resultCount">Showing all resources</div>
+
+            <div class="resource-grid" id="resourceGrid">
+
+                <article class="resource" data-category="programming" data-search="nptel engineering computer science programming courses">
+                    <span class="resource-tag">ENGINEERING</span>
+                    <h3>NPTEL</h3>
+                    <p>Free learning content from IITs and IISc covering engineering, programming, mathematics and technology.</p>
+                    <a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer">Explore NPTEL →</a>
+                </article>
+
+                <article class="resource" data-category="career" data-search="swayam online courses education communication">
+                    <span class="resource-tag">ONLINE COURSES</span>
+                    <h3>SWAYAM</h3>
+                    <p>Government-supported online courses across multiple subjects and education levels.</p>
+                    <a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">Explore SWAYAM →</a>
+                </article>
+
+                <article class="resource" data-category="programming" data-search="freecodecamp html css javascript python web development">
+                    <span class="resource-tag">PROGRAMMING</span>
+                    <h3>freeCodeCamp</h3>
+                    <p>Learn programming and web development through interactive lessons and practical exercises.</p>
+                    <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Start Learning →</a>
+                </article>
+
+                <article class="resource" data-category="programming" data-search="geeksforgeeks computer science data structures algorithms coding">
+                    <span class="resource-tag">COMPUTER SCIENCE</span>
+                    <h3>GeeksforGeeks</h3>
+                    <p>Explore computer science concepts, coding practice, data structures and algorithms.</p>
+                    <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer">Explore Resources →</a>
+                </article>
+
+                <article class="resource" data-category="maths" data-search="khan academy mathematics statistics science probability">
+                    <span class="resource-tag">MATHEMATICS</span>
+                    <h3>Khan Academy</h3>
+                    <p>Learn mathematics, statistics, science and other subjects through lessons and exercises.</p>
+                    <a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">Learn Mathematics →</a>
+                </article>
+
+                <article class="resource" data-category="programming" data-search="python official tutorial programming language">
+                    <span class="resource-tag">PYTHON</span>
+                    <h3>Python Official Tutorial</h3>
+                    <p>Learn Python using official documentation and programming examples.</p>
+                    <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Learn Python →</a>
+                </article>
+
+                <article class="resource" data-category="analytics" data-search="sqlbolt sql database queries practice">
+                    <span class="resource-tag">SQL</span>
+                    <h3>SQLBolt</h3>
+                    <p>Practice SQL queries through interactive lessons covering database fundamentals.</p>
+                    <a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">Practice SQL →</a>
+                </article>
+
+                <article class="resource" data-category="analytics" data-search="microsoft learn excel power bi data analytics">
+                    <span class="resource-tag">DATA ANALYTICS</span>
+                    <h3>Microsoft Learn</h3>
+                    <p>Explore learning paths for Power BI, data analytics and Microsoft technologies.</p>
+                    <a href="https://learn.microsoft.com/training/" target="_blank" rel="noopener noreferrer">Explore Learning Paths →</a>
+                </article>
+
+                <article class="resource" data-category="gate" data-search="gate overflow gate computer science previous year questions">
+                    <span class="resource-tag">GATE PREPARATION</span>
+                    <h3>GATE Overflow</h3>
+                    <p>Explore community-driven GATE preparation discussions and computer science question explanations.</p>
+                    <a href="https://gateoverflow.in/" target="_blank" rel="noopener noreferrer">Explore GATE Resources →</a>
+                </article>
+
+                <article class="resource" data-category="gate" data-search="gate official website exam syllabus papers">
+                    <span class="resource-tag">GATE OFFICIAL</span>
+                    <h3>GATE Official Website</h3>
+                    <p>Check official GATE announcements, examination information and other updates.</p>
+                    <a href="https://gate2027.iitg.ac.in/" target="_blank" rel="noopener noreferrer">Visit Official Website →</a>
+                </article>
+
+                <article class="resource" data-category="maths" data-search="ncert textbooks mathematics science">
+                    <span class="resource-tag">SCHOOL EDUCATION</span>
+                    <h3>NCERT</h3>
+                    <p>Access official textbooks and educational material for school-level subjects.</p>
+                    <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">View Textbooks →</a>
+                </article>
+
+                <article class="resource" data-category="career" data-search="spoken english communication british council learning">
+                    <span class="resource-tag">COMMUNICATION</span>
+                    <h3>British Council LearnEnglish</h3>
+                    <p>Explore English learning activities, grammar, vocabulary and communication practice.</p>
+                    <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener noreferrer">Improve English →</a>
+                </article>
+
+            </div>
+
+            <div class="empty" id="emptyMessage">
+                <div style="font-size:30px;margin-bottom:10px;">🔎</div>
+                <strong>No matching resources found.</strong>
+                <p style="margin-top:7px;">Try another keyword or choose a different category.</p>
+            </div>
+
+        </section>
+
+        <div class="note">
+            ✿ <strong>StudentSphere Reminder:</strong>
+            Always check whether a course, certificate or exam resource is free
+            before enrolling. Some platforms offer free learning but charge
+            for certificates or additional services.
+        </div>
+
+        <footer>
+            Made with ♡ for every student chasing a dream.
+            <br><br>
+            © 2026 StudentSphere
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    let selectedFilter = "all";
+
+    function filterResources() {
+        const searchInput = document
+            .getElementById("resourceSearch")
+            .value
+            .toLowerCase()
+            .trim();
+
+        const resources = document.querySelectorAll(".resource");
+        let visibleCount = 0;
+
+        resources.forEach(resource => {
+            const searchText = (
+                resource.innerText + " " +
+                resource.dataset.search
+            ).toLowerCase();
+
+            const matchesSearch = searchText.includes(searchInput);
+
+            const matchesCategory =
+                selectedFilter === "all" ||
+                resource.dataset.category === selectedFilter;
+
+            const visible = matchesSearch && matchesCategory;
+
+            resource.style.display = visible ? "flex" : "none";
+
+            if (visible) {
+                visibleCount++;
+            }
+        });
+
+        document.getElementById("emptyMessage").style.display =
+            visibleCount === 0 ? "block" : "none";
+
+        document.getElementById("resultCount").textContent =
+            "Showing " + visibleCount + " resources";
+    }
+
+    function setFilter(category, button) {
+        selectedFilter = category;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        document.querySelectorAll(".category").forEach(card => {
+            card.classList.remove("selected");
+        });
+
+        filterResources();
+    }
+
+    function selectCategory(category) {
+        selectedFilter = category;
+
+        document.querySelectorAll(".category").forEach(card => {
+            card.classList.remove("selected");
+        });
+
+        event.currentTarget.classList.add("selected");
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.toggle(
+                "active",
+                btn.dataset.filter === category
+            );
+        });
+
+        filterResources();
+
+        document.getElementById("resourceGrid").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+</script>
+
+</body>
+</html>

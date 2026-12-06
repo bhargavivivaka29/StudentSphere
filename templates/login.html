@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | StudentSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff4f8, #fce3ee);
+            color: #493443;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #c66d9220;
+        }
+
+        .left {
+            background: linear-gradient(145deg, #e77eaa, #c95085);
+            color: white;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+
+        .left h1 {
+            font-size: 39px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            font-size: 15px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .quote {
+            margin-top: 40px;
+            padding: 18px;
+            border-left: 3px solid white;
+            background: #ffffff18;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .right {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .back {
+            color: #d85b91;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #968592;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .flash {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .flash.error {
+            background: #fff0f0;
+            color: #b52e45;
+        }
+
+        .flash.success {
+            background: #effaf1;
+            color: #287b46;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #eadce4;
+            background: #fffafd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #dc72a1;
+            box-shadow: 0 0 0 3px #dc72a118;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #d85b91;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #d85b91;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #bd4179;
+            transform: translateY(-2px);
+        }
+
+        .bottom {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 14px;
+            color: #887987;
+        }
+
+        .bottom a {
+            color: #d85b91;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                padding: 35px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .left h1 {
+                font-size: 30px;
+            }
+
+            .quote {
+                display: none;
+            }
+
+            .right {
+                padding: 40px 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <section class="left">
+
+            <div class="brand">StudentSphere ✿</div>
+
+            <h1>Welcome back to your student universe.</h1>
+
+            <p>
+                Your goals are waiting.
+                Your dreams are worth pursuing.
+                Continue your journey with StudentSphere.
+            </p>
+
+            <div class="quote">
+                "Small steps every day lead to remarkable achievements."
+                <br><br>
+                — Your StudentSphere Journey
+            </div>
+
+        </section>
+
+        <section class="right">
+
+            <a href="/" class="back">← Back to Home</a>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to continue your learning journey.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="/login">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your registered email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle"
+                            onclick="togglePassword()"
+                            id="toggleBtn"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Login to StudentSphere →
+                </button>
+
+            </form>
+
+            <div class="bottom">
+                Don't have an account?
+                <a href="/register">Create Account</a>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const button = document.getElementById("toggleBtn");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

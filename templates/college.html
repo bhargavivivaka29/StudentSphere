@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Zone | StudentSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #e98cae;
+            --pink-dark: #ce6f95;
+            --pink-light: #fff0f5;
+            --cream: #fffaf5;
+            --text: #493c43;
+            --muted: #988891;
+            --white: #ffffff;
+            --border: #f2e4e9;
+            --green: #438b70;
+            --red: #d66d78;
+            --shadow: 0 12px 35px rgba(180, 115, 143, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 30px 20px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--pink-dark);
+            margin-bottom: 42px;
+        }
+
+        .brand span {
+            color: var(--text);
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #b3a3aa;
+            margin: 25px 0 12px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #82737b;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin: 5px 0;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 38px 5%;
+            max-width: 1500px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--pink-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 38px);
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #fce4ed, #fff1e8);
+            border-radius: 23px;
+            padding: 30px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #806d76;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 21px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            color: var(--pink-dark);
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .panel h3 {
+            font-size: 16px;
+            margin-bottom: 17px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #796a72;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: #fffdfd;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--pink);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 17px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--pink);
+            color: white;
+            margin-top: 16px;
+        }
+
+        .btn-primary:hover {
+            background: var(--pink-dark);
+        }
+
+        .btn-present {
+            background: #e7f5ee;
+            color: var(--green);
+        }
+
+        .btn-absent {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .btn-delete {
+            background: #f8edf1;
+            color: #b86c87;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .subject-grid,
+        .assignment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .subject-card,
+        .assignment-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 21px;
+            box-shadow: var(--shadow);
+        }
+
+        .subject-card h3,
+        .assignment-card h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .subtext {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .attendance-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .attendance-info strong {
+            color: var(--pink-dark);
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #f7eaf0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e98cae, #d979a0);
+            border-radius: 20px;
+        }
+
+        .attendance-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .attendance-note {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 13px;
+        }
+
+        .assignment-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 7px 0;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #fff0f5;
+            color: var(--pink-dark);
+        }
+
+        .status.done {
+            background: #e7f5ee;
+            color: var(--green);
+        }
+
+        .empty {
+            background: white;
+            border: 1px dashed #e9cbd7;
+            border-radius: 16px;
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--muted);
+            font-size: 13px;
+            grid-column: 1 / -1;
+        }
+
+        .flash {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 17px;
+            font-size: 12px;
+        }
+
+        .flash.success {
+            background: #e7f5ee;
+            color: #34765d;
+        }
+
+        .flash.error {
+            background: #fff0f0;
+            color: #b84d5c;
+        }
+
+        .inline-form {
+            display: inline;
+        }
+
+        @media(max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .subject-grid,
+            .assignment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .layout {
+                display: block;
+            }
+
+            .brand {
+                margin-bottom: 12px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .nav-link {
+                display: inline-block;
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 25px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-card h3 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Student<span>Sphere</span> ✿</div>
+
+        <div class="nav-label">MAIN MENU</div>
+        <a class="nav-link" href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+        <a class="nav-link" href="{{ url_for('study') }}">▤ Study Planner</a>
+        <a class="nav-link" href="{{ url_for('exams') }}">✧ Exam Preparation</a>
+        <a class="nav-link active" href="{{ url_for('college') }}">▣ College Zone</a>
+
+        <div class="nav-label">ACCOUNT</div>
+        <a class="nav-link" href="{{ url_for('logout') }}">↪ Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <div class="eyebrow">YOUR ACADEMIC SPACE</div>
+                <h1>College Zone</h1>
+            </div>
+            <div class="date">StudentSphere ✿</div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="welcome">
+            <h2>Your college life, organized.</h2>
+            <p>
+                Manage your subjects, track attendance and stay on top of
+                assignments — all in one place.
+            </p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Subjects</p>
+                <h3>{{ subjects|length }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Classes</p>
+                <h3>{{ total_classes }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Classes Attended</p>
+                <h3>{{ attended_classes }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Overall Attendance</p>
+                <h3>{{ attendance_percentage }}%</h3>
+            </div>
+
+        </section>
+
+        <!-- SUBJECT SECTION -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Subjects</h2>
+                    <p>Track attendance for each subject.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>＋ Add New Subject</h3>
+
+                <form action="{{ url_for('add_college_subject') }}" method="POST">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>SUBJECT NAME *</label>
+                            <input
+                                type="text"
+                                name="subject_name"
+                                placeholder="e.g. Database Management Systems"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>FACULTY NAME</label>
+                            <input
+                                type="text"
+                                name="faculty_name"
+                                placeholder="Enter faculty name"
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>ALREADY CONDUCTED CLASSES</label>
+                            <input
+                                type="number"
+                                name="total_classes"
+                                min="0"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>CLASSES YOU ATTENDED</label>
+                            <input
+                                type="number"
+                                name="attended_classes"
+                                min="0"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Add Subject →
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="subject-grid">
+
+                {% for subject in subjects %}
+
+                    {% set percentage = (
+                        (subject.attended_classes / subject.total_classes * 100)
+                        if subject.total_classes > 0 else 0
+                    ) %}
+
+                    <div class="subject-card">
+
+                        <h3>{{ subject.subject_name }}</h3>
+
+                        <div class="subtext">
+                            Faculty: {{ subject.faculty_name or 'Not added' }}
+                        </div>
+
+                        <div class="attendance-info">
+                            <span>Attendance</span>
+                            <strong>{{ "%.1f"|format(percentage) }}%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill"
+                                style="width: {{ [percentage, 100]|min }}%;"
+                            ></div>
+                        </div>
+
+                        <div class="attendance-info">
+                            <span>Classes attended</span>
+                            <strong>
+                                {{ subject.attended_classes }} /
+                                {{ subject.total_classes }}
+                            </strong>
+                        </div>
+
+                        <p class="attendance-note">
+                            Select Present or Absent after each class.
+                            Each selection adds one conducted class.
+                        </p>
+
+                        <div class="attendance-actions">
+
+                            <form
+                                action="{{ url_for('record_college_attendance', subject_id=subject.id) }}"
+                                method="POST"
+                                class="inline-form"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="attendance_status"
+                                    value="present"
+                                >
+                                <button type="submit" class="btn btn-present">
+                                    ✓ Mark Present
+                                </button>
+                            </form>
+
+                            <form
+                                action="{{ url_for('record_college_attendance', subject_id=subject.id) }}"
+                                method="POST"
+                                class="inline-form"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="attendance_status"
+                                    value="absent"
+                                >
+                                <button type="submit" class="btn btn-absent">
+                                    ✕ Mark Absent
+                                </button>
+                            </form>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <span class="status">
+                                {% if percentage >= 75 %}
+                                    Good Attendance
+                                {% elif percentage > 0 %}
+                                    Below 75%
+                                {% else %}
+                                    No Classes Yet
+                                {% endif %}
+                            </span>
+
+                            <form
+                                action="{{ url_for('delete_college_subject', subject_id=subject.id) }}"
+                                method="POST"
+                                class="inline-form"
+                                onsubmit="return confirm('Delete this subject?');"
+                            >
+                                <button type="submit" class="btn btn-delete">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty">
+                        <h3>No subjects added yet ✿</h3>
+                        <p>Add your first subject using the form above.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- ASSIGNMENTS SECTION -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Assignments</h2>
+                    <p>Keep track of your academic deadlines.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <h3>＋ Add Assignment</h3>
+
+                <form action="{{ url_for('add_college_assignment') }}" method="POST">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>ASSIGNMENT TITLE *</label>
+                            <input
+                                type="text"
+                                name="title"
+                                placeholder="e.g. DBMS Mini Project"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>SUBJECT</label>
+                            <input
+                                type="text"
+                                name="subject"
+                                placeholder="Enter subject name"
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>DEADLINE</label>
+                            <input type="date" name="due_date">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Add Assignment →
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="assignment-grid">
+
+                {% for assignment in assignments %}
+
+                    <div class="assignment-card">
+
+                        <h3>{{ assignment.title }}</h3>
+
+                        <p>Subject: {{ assignment.subject or 'Not specified' }}</p>
+
+                        <p>
+                            Deadline:
+                            {{ assignment.due_date or 'Not specified' }}
+                        </p>
+
+                        <div class="card-footer">
+
+                            {% if assignment.completed %}
+                                <span class="status done">Completed</span>
+                            {% else %}
+                                <span class="status">Pending</span>
+                            {% endif %}
+
+                            <div>
+
+                                <form
+                                    action="{{ url_for('toggle_college_assignment', assignment_id=assignment.id) }}"
+                                    method="POST"
+                                    class="inline-form"
+                                >
+                                    <button type="submit" class="btn btn-present">
+                                        {% if assignment.completed %}
+                                            Undo
+                                        {% else %}
+                                            Complete
+                                        {% endif %}
+                                    </button>
+                                </form>
+
+                                <form
+                                    action="{{ url_for('delete_college_assignment', assignment_id=assignment.id) }}"
+                                    method="POST"
+                                    class="inline-form"
+                                    onsubmit="return confirm('Delete this assignment?');"
+                                >
+                                    <button type="submit" class="btn btn-delete">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty">
+                        <h3>No assignments yet ✿</h3>
+                        <p>Your assignments will appear here.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

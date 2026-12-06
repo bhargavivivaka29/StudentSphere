@@ -1,0 +1,1142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunity Hub | StudentSphere</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #d66b9d;
+            --pink-dark: #bd5687;
+            --pink-light: #fff0f6;
+            --cream: #fffaf7;
+            --white: #ffffff;
+            --text: #493943;
+            --muted: #958590;
+            --border: #f1e5eb;
+            --green: #438b70;
+            --shadow: 0 10px 35px rgba(170, 95, 130, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 30px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .brand {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--pink-dark);
+            padding: 0 10px;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 2px;
+            padding: 0 11px;
+            margin: 7px 0 35px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            color: #b7a6b0;
+            letter-spacing: 1.7px;
+            margin: 18px 12px 12px;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
+            border-radius: 12px;
+            color: #796b76;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .nav-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 17px;
+            background: var(--cream);
+            border-radius: 15px;
+            font-size: 11px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .sidebar-bottom strong {
+            color: var(--pink-dark);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 30px 38px 55px;
+            max-width: 1600px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .breadcrumb strong {
+            color: var(--pink-dark);
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .profile-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile-label {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg, #f9dce9, #fff0f5 60%, #fff8ef);
+            border-radius: 24px;
+            padding: 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 27px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--pink-dark);
+            margin-bottom: 13px;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(27px, 4vw, 39px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: #513a48;
+        }
+
+        .hero p {
+            color: #826d7a;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .hero-art {
+            font-size: 75px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 21px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--pink-light);
+            font-size: 18px;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .stat-title {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 35px 0 18px;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 21px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+            line-height: 1.7;
+        }
+
+        .live-note {
+            font-size: 10px;
+            color: var(--green);
+            background: #edf8f2;
+            padding: 9px 13px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* SEARCH */
+
+        .search-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 17px;
+            margin-bottom: 19px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 13px 15px;
+            background: #fffdfd;
+            outline: none;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .search-box:focus {
+            border-color: var(--pink);
+        }
+
+        .search-hint {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 9px;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .filter {
+            padding: 10px 15px;
+            border-radius: 25px;
+            background: white;
+            border: 1px solid var(--border);
+            color: #82717c;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .filter:hover,
+        .filter.active {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: white;
+        }
+
+        .filter-count {
+            margin-left: 5px;
+            opacity: 0.75;
+        }
+
+        /* OPPORTUNITY CARDS */
+
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .opportunity-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 23px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            transition: 0.25s;
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(170, 95, 130, 0.12);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .opportunity-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: var(--pink-light);
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .category-badge {
+            background: #fff4f8;
+            color: var(--pink-dark);
+            border-radius: 20px;
+            padding: 7px 11px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .opportunity-card h3 {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .organization {
+            font-size: 11px;
+            color: var(--pink-dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .visit-button {
+            display: inline-block;
+            padding: 11px 16px;
+            background: var(--pink);
+            color: white;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .visit-button:hover {
+            background: var(--pink-dark);
+        }
+
+        .save-form {
+            display: inline;
+        }
+
+        .save-button {
+            padding: 10px 13px;
+            background: white;
+            border: 1px solid var(--border);
+            color: #826f7b;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-button:hover {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .save-button.saved {
+            background: #edf8f2;
+            color: var(--green);
+            border-color: #d9eee3;
+        }
+
+        /* FLASH */
+
+        .flash {
+            padding: 13px 17px;
+            border-radius: 11px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .flash.success {
+            background: #edf8f2;
+            color: #36785f;
+        }
+
+        .flash.error {
+            background: #fff0f0;
+            color: #b94b58;
+        }
+
+        .flash.info {
+            background: #f1f4ff;
+            color: #5366a1;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #e9cbd9;
+            border-radius: 18px;
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            grid-column: 1 / -1;
+            line-height: 1.8;
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .search-empty {
+            display: none;
+        }
+
+        /* NOTICE */
+
+        .notice {
+            margin-top: 28px;
+            padding: 19px 21px;
+            border-radius: 15px;
+            background: #fff8ee;
+            border: 1px solid #f5ead8;
+            color: #8d7658;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .notice strong {
+            color: #765d3e;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            color: #b09fa8;
+            font-size: 10px;
+            padding: 30px 0 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .main {
+                padding: 28px 25px;
+            }
+
+            .opportunity-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 72px;
+                padding: 22px 9px;
+            }
+
+            .brand {
+                font-size: 16px;
+                text-align: center;
+                padding: 0;
+            }
+
+            .brand-subtitle,
+            .nav-label,
+            .nav-text,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .nav-icon {
+                font-size: 19px;
+            }
+
+            .main {
+                margin-left: 72px;
+                width: calc(100% - 72px);
+                padding: 22px 15px;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .hero-art {
+                font-size: 48px;
+                min-width: 55px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .profile-name {
+                max-width: 90px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .opportunity-card {
+                padding: 18px;
+            }
+
+            .filters {
+                gap: 7px;
+            }
+
+            .filter {
+                padding: 9px 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">StudentSphere ✿</div>
+        <div class="brand-subtitle">YOUR STUDENT SPACE</div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('study') }}" class="nav-link">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text">Study Planner</span>
+            </a>
+
+            <a href="{{ url_for('exams') }}" class="nav-link">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-text">Exam Preparation</span>
+            </a>
+
+            <a href="{{ url_for('college') }}" class="nav-link">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">College Zone</span>
+            </a>
+
+            <a href="{{ url_for('placements') }}" class="nav-link">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement Prep</span>
+            </a>
+
+            <a href="{{ url_for('career_zone') }}" class="nav-link">
+                <span class="nav-icon">🚀</span>
+                <span class="nav-text">Career Zone</span>
+            </a>
+
+            <a href="{{ url_for('opportunities') }}" class="nav-link active">
+                <span class="nav-icon">🌷</span>
+                <span class="nav-text">Opportunity Hub</span>
+            </a>
+
+            <a href="{{ url_for('learning_hub') }}" class="nav-link">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Free Learning</span>
+            </a>
+
+        </nav>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('logout') }}" class="nav-link">
+                <span class="nav-icon">↪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>Small steps, big dreams ✨</strong>
+            <br>
+            Keep learning. Keep exploring. Your next opportunity may be one click away.
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                StudentSphere / <strong>Opportunity Hub</strong>
+            </div>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    {{ user_name[:1]|upper }}
+                </div>
+
+                <div>
+                    <div class="profile-name">{{ user_name }}</div>
+                    <div class="profile-label">Student Account</div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    DISCOVER • EXPLORE • GROW
+                </div>
+
+                <h1>Opportunities are waiting for you. 🌸</h1>
+
+                <p>
+                    Find internships, scholarships, hackathons, competitions
+                    and learning programs in one place. Explore opportunities
+                    that help you take your next step.
+                </p>
+
+            </div>
+
+            <div class="hero-art">🎓</div>
+
+        </section>
+
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">🌍</div>
+                </div>
+
+                <div class="stat-number">
+                    {{ total_opportunities }}
+                </div>
+
+                <div class="stat-title">
+                    Available Resource Links
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">💗</div>
+                </div>
+
+                <div class="stat-number">
+                    {{ saved_count }}
+                </div>
+
+                <div class="stat-title">
+                    Your Saved Opportunities
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">📂</div>
+                </div>
+
+                <div class="stat-number">
+                    {{ categories|length }}
+                </div>
+
+                <div class="stat-title">
+                    Opportunity Categories
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OPPORTUNITY LIST -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Explore Opportunities</h2>
+                    <p>
+                        Discover useful platforms and resources for your
+                        academic and career journey.
+                    </p>
+                </div>
+
+                <div class="live-note">
+                    ↗ External resource links
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-panel">
+
+                <input
+                    type="search"
+                    id="opportunitySearch"
+                    class="search-box"
+                    placeholder="Search internships, scholarships, hackathons..."
+                    aria-label="Search opportunities"
+                >
+
+                <div class="search-hint">
+                    Search by opportunity name, organization or description.
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+
+            <div class="filters">
+
+                <a href="{{ url_for('opportunities') }}"
+                   class="filter {% if selected_category == 'All' %}active{% endif %}">
+                    All Opportunities
+                </a>
+
+                {% for category in categories %}
+
+                    <a
+                        href="{{ url_for('opportunities', category=category) }}"
+                        class="filter {% if selected_category == category %}active{% endif %}"
+                    >
+                        {{ category }}
+
+                        <span class="filter-count">
+                            {{ category_counts.get(category, 0) }}
+                        </span>
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- OPPORTUNITY CARDS -->
+
+            <div class="opportunity-grid" id="opportunityGrid">
+
+                {% for item in opportunities %}
+
+                    <article
+                        class="opportunity-card"
+                        data-search="{{ (item.title ~ ' ' ~ item.organization ~ ' ' ~ item.description ~ ' ' ~ item.category)|lower }}"
+                    >
+
+                        <div class="card-top">
+
+                            <div class="opportunity-icon">
+                                {{ item.icon }}
+                            </div>
+
+                            <span class="category-badge">
+                                {{ item.category }}
+                            </span>
+
+                        </div>
+
+
+                        <h3>{{ item.title }}</h3>
+
+                        <div class="organization">
+                            {{ item.organization }}
+                        </div>
+
+                        <p class="description">
+                            {{ item.description }}
+                        </p>
+
+
+                        <div class="card-actions">
+
+                            <a
+                                href="{{ item.url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="visit-button"
+                            >
+                                {{ item.label }} ↗
+                            </a>
+
+
+                            {% if item.is_saved %}
+
+                                <form
+                                    class="save-form"
+                                    method="POST"
+                                    action="{{ url_for('remove_saved_opportunity', slug=item.slug) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="category"
+                                        value="{{ selected_category }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="save-button saved"
+                                    >
+                                        ♥ Saved
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <form
+                                    class="save-form"
+                                    method="POST"
+                                    action="{{ url_for('save_opportunity', slug=item.slug) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="category"
+                                        value="{{ selected_category }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="save-button"
+                                    >
+                                        ♡ Save
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <span>🌷</span>
+                        <strong>No opportunities in this category yet.</strong>
+                        Try exploring another category.
+                    </div>
+
+                {% endfor %}
+
+
+                <div class="empty-state search-empty" id="searchEmpty">
+                    <span>🔎</span>
+                    <strong>No matching opportunities found.</strong>
+                    Try another keyword.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMPORTANT NOTICE -->
+
+        <div class="notice">
+
+            <strong>✿ Important Student Safety Note</strong>
+
+            <br>
+
+            StudentSphere provides links to external opportunity platforms.
+            These links do not mean that applications are currently open.
+
+            Always verify deadlines, eligibility, fees and organizer details
+            on the official website before applying.
+
+            Never pay an unknown person to obtain an internship or scholarship.
+            Do not share passwords, OTPs or sensitive personal information.
+
+        </div>
+
+
+        <footer>
+            Made with care ♡ StudentSphere — Discover, Learn and Grow.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- OPPORTUNITY SEARCH -->
+
+<script>
+
+    const searchInput = document.getElementById("opportunitySearch");
+    const opportunityCards = document.querySelectorAll(".opportunity-card");
+    const searchEmpty = document.getElementById("searchEmpty");
+
+    function searchOpportunities() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        opportunityCards.forEach(card => {
+
+            const searchableText = card.dataset.search || "";
+
+            const matches = searchableText.includes(searchText);
+
+            if (matches) {
+
+                card.style.display = "flex";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        searchEmpty.style.display =
+            visibleCount === 0 && searchText !== "" ? "block" : "none";
+
+    }
+
+    searchInput.addEventListener("input", searchOpportunities);
+
+</script>
+
+</body>
+</html>
